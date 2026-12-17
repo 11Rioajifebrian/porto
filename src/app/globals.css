@@ -1,0 +1,387 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   RAF — Design System "Equator Index"
+   Dark editorial × digital studio. Satu aksen (acid lime), hairline, grid 12 kolom.
+   ========================================================================== */
+
+@theme {
+  /* Surfaces — near black, bertingkat */
+  --color-ink-950: #0b0b0c;
+  --color-ink-900: #111113;
+  --color-ink-850: #161618;
+  --color-ink-800: #1c1c1f;
+  --color-ink-700: #26262a;
+
+  /* Text */
+  --color-fg: #ededea;
+  --color-fg-2: #a1a19a;
+  --color-fg-3: #6b6b66;
+
+  /* Lines */
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-2: rgb(255 255 255 / 0.14);
+  --color-line-3: rgb(255 255 255 / 0.24);
+
+  /* Accent — satu-satunya warna ekspresif */
+  --color-acid: #c6f432;
+  --color-acid-dim: #9fc21f;
+  --color-acid-ink: #0b0b0c;
+
+  /* Status */
+  --color-warn: #f5a524;
+  --color-danger: #f2555a;
+
+  /* Paper (resume) */
+  --color-paper: #f4f3ee;
+  --color-paper-ink: #141414;
+
+  --radius-xs: 2px;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-blink: blink 1.1s steps(1) infinite;
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ---------------------------------------------------------------- base --- */
+@layer base {
+  :root {
+    color-scheme: dark;
+    --shell-pad: 20px;
+    --gutter: 16px;
+    --section-y: 64px;
+  }
+  @media (min-width: 768px) {
+    :root { --shell-pad: 32px; --gutter: 24px; --section-y: 96px; }
+  }
+  @media (min-width: 1024px) {
+    :root { --shell-pad: 40px; --section-y: 160px; }
+  }
+
+  html {
+    background: var(--color-ink-950);
+    color: var(--color-fg);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 88px;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+  ::selection { background: var(--color-acid); color: var(--color-acid-ink); }
+
+  :focus-visible {
+    outline: 2px solid var(--color-acid);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  img { max-width: 100%; }
+}
+
+/* ---------------------------------------------------------- utilities --- */
+
+/* Kontainer & grid */
+@utility shell {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--shell-pad);
+}
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  @media (min-width: 768px) { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  @media (min-width: 1024px) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+@utility section-y {
+  padding-block: var(--section-y);
+}
+
+/* Tipografi */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-fg-3);
+}
+@utility mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "zero" 1;
+}
+@utility display-xl {
+  font-size: clamp(3.4rem, 14.2vw, 13.5rem);
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+  font-weight: 800;
+}
+@utility display {
+  font-size: clamp(2.5rem, 6.4vw, 5.75rem);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+@utility h2 {
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 650;
+}
+@utility h3 {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+@utility lede {
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--color-fg-2);
+}
+
+/* Garis */
+@utility hairline {
+  border-color: var(--color-line);
+}
+
+/* Link garis bawah yang tumbuh */
+@utility link-u {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s var(--ease-out-quint), color 0.2s;
+  &:hover { background-size: 100% 1px; }
+}
+
+/* ------------------------------------------------------- components ---- */
+@layer components {
+  /* Scroll reveal — kelas ditambah oleh <Reveal>. Tanpa JS konten tetap terlihat. */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.7s var(--ease-out-quint), transform 0.7s var(--ease-out-quint);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js [data-reveal].is-in { opacity: 1; transform: none; }
+
+  /* Equator rule — signature */
+  .equator {
+    position: relative;
+    height: 1px;
+    background: var(--color-line-2);
+  }
+  .equator::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--equator-w, 100%);
+    background: var(--color-acid);
+    transform-origin: left;
+    animation: equator-draw 1.4s var(--ease-out-quint) both;
+  }
+  @keyframes equator-draw { from { transform: scaleX(0); } }
+
+  /* Grid lines latar (hanya di hero) */
+  .grid-lines {
+    background-image: linear-gradient(to right, var(--color-line) 1px, transparent 1px);
+    background-size: calc((100% - 2 * var(--shell-pad)) / 4) 100%;
+    background-position: var(--shell-pad) 0;
+  }
+  @media (min-width: 768px) {
+    .grid-lines { background-size: calc((100% - 2 * var(--shell-pad)) / 8) 100%; }
+  }
+  @media (min-width: 1024px) {
+    .grid-lines { background-size: calc((100% - 2 * var(--shell-pad)) / 12) 100%; }
+  }
+
+  /* Field */
+  .field {
+    width: 100%;
+    min-height: 44px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-line-2);
+    border-radius: 0;
+    padding: 10px 0;
+    color: var(--color-fg);
+    font-size: 1rem;
+    transition: border-color 0.2s;
+  }
+  .field::placeholder { color: var(--color-fg-3); }
+  .field:hover { border-color: var(--color-line-3); }
+  .field:focus { outline: none; border-color: var(--color-acid); }
+  .field[aria-invalid="true"] { border-color: var(--color-danger); }
+  textarea.field { resize: vertical; min-height: 140px; line-height: 1.6; }
+  select.field { appearance: none; cursor: pointer; }
+  select.field option { background: var(--color-ink-900); }
+
+  /* Admin field (boxed, padat) */
+  .afield {
+    width: 100%;
+    min-height: 40px;
+    background: var(--color-ink-900);
+    border: 1px solid var(--color-line-2);
+    border-radius: var(--radius-xs);
+    padding: 8px 10px;
+    color: var(--color-fg);
+    font-size: 0.875rem;
+  }
+  .afield:focus { outline: none; border-color: var(--color-acid); }
+  .afield[aria-invalid="true"] { border-color: var(--color-danger); }
+  textarea.afield { min-height: 120px; resize: vertical; font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.6; }
+
+  /* ------------------------------------------------ Markdown / prose --- */
+  .prose-raf {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--color-fg);
+    max-width: 68ch;
+  }
+  .prose-raf > * + * { margin-top: 1.25em; }
+  .prose-raf h2, .prose-raf h3, .prose-raf h4 {
+    position: relative;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    font-weight: 650;
+    scroll-margin-top: 96px;
+  }
+  .prose-raf h2 { font-size: 1.75rem; margin-top: 2.4em; }
+  .prose-raf h3 { font-size: 1.3rem; margin-top: 2em; }
+  .prose-raf h4 { font-size: 1.1rem; margin-top: 1.6em; }
+  .prose-raf .md-anchor {
+    position: absolute;
+    left: -1.1em;
+    color: var(--color-fg-3);
+    opacity: 0;
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-weight: 400;
+  }
+  .prose-raf h2:hover .md-anchor, .prose-raf h3:hover .md-anchor { opacity: 1; }
+  .prose-raf a:not(.md-anchor) {
+    color: var(--color-fg);
+    text-decoration: underline;
+    text-decoration-color: var(--color-acid);
+    text-underline-offset: 3px;
+  }
+  .prose-raf a:not(.md-anchor):hover { color: var(--color-acid); }
+  .prose-raf strong { font-weight: 650; }
+  .prose-raf ul, .prose-raf ol { padding-left: 1.25em; }
+  .prose-raf ul { list-style: square; }
+  .prose-raf ol { list-style: decimal; }
+  .prose-raf li { margin-top: 0.4em; }
+  .prose-raf li::marker { color: var(--color-acid); }
+  .prose-raf blockquote {
+    border-left: 2px solid var(--color-acid);
+    padding-left: 1.25em;
+    color: var(--color-fg-2);
+    font-size: 1.2rem;
+    line-height: 1.5;
+  }
+  .prose-raf hr { border: 0; height: 1px; background: var(--color-line-2); margin-block: 3em; }
+  .prose-raf :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--color-ink-800);
+    border: 1px solid var(--color-line);
+    padding: 0.1em 0.35em;
+    border-radius: 2px;
+  }
+  .prose-raf table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; display: block; overflow-x: auto; }
+  .prose-raf th, .prose-raf td { border-bottom: 1px solid var(--color-line); padding: 0.6em 0.8em 0.6em 0; text-align: left; }
+  .prose-raf th { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-fg-3); font-weight: 500; }
+  .prose-raf img { border: 1px solid var(--color-line); }
+  .prose-raf .md-figure { display: block; }
+  .prose-raf .md-figure figcaption, .prose-raf .md-caption { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-fg-3); margin-top: 0.5em; display: block; }
+  .prose-raf .md-code {
+    position: relative;
+    margin-inline: 0;
+    border: 1px solid var(--color-line);
+    background: #000;
+  }
+  .prose-raf .md-code pre {
+    overflow-x: auto;
+    padding: 1.1rem 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    background: #000 !important;
+  }
+  .prose-raf .md-code-lang {
+    position: absolute;
+    right: 0.6rem;
+    top: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-fg-3);
+  }
+
+  /* Case study: prose sedikit lebih kecil */
+  .prose-raf.is-compact { font-size: 1rem; }
+  .prose-raf.is-compact > :first-child { margin-top: 0; }
+}
+
+/* -------------------------------------------------- view transitions --- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-group(site-header) { animation: none; z-index: 50; }
+
+/* -------------------------------------------------- reduced motion ----- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal] { opacity: 1; transform: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* ------------------------------------------------------------- print --- */
+@media print {
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .no-print { display: none !important; }
+  .print-sheet { box-shadow: none !important; border: 0 !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+}
+
+/* Shared element morph (thumbnail → hero case study) */
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  30% { filter: blur(3px); }
+}
